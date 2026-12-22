@@ -7,3 +7,4 @@ media/
 *.pdf
 *.docx
 *.log
+__pycache__/

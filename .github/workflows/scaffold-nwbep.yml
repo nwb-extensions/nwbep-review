@@ -1,0 +1,44 @@
+# Start the review of a submitted NWBEP: label, GitHub Project and a PR adding NWBEPXXX/nwbep.yml.
+name: Scaffold NWBEP
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Tracking (submission) issue number
+        required: true
+        type: number
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  scaffold:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - id: scaffold
+        run: python tools/nwbep.py scaffold "$ISSUE"
+        env:
+          ISSUE: ${{ inputs.issue }}
+          # Projects cannot be managed with GITHUB_TOKEN: see REVIEW_PROCESS.md, "One-time setup".
+          GH_TOKEN: ${{ secrets.NWBEP_PROJECT_TOKEN }}
+          TEMPLATE_PROJECT: ${{ vars.NWBEP_TEMPLATE_PROJECT }}
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          branch: scaffold/NWBEP${{ steps.scaffold.outputs.nwbep }}
+          add-paths: NWBEP${{ steps.scaffold.outputs.nwbep }}/nwbep.yml
+          commit-message: "NWBEP${{ steps.scaffold.outputs.nwbep }}: start review"
+          title: "NWBEP${{ steps.scaffold.outputs.nwbep }}: start review"
+          labels: NWBEP${{ steps.scaffold.outputs.nwbep }}
+          body: |
+            Adds the review metadata for NWBEP${{ steps.scaffold.outputs.nwbep }} (tracking issue #${{ inputs.issue }}, proposal PR #${{ steps.scaffold.outputs.pr }}).
+            GitHub Project: https://github.com/orgs/${{ github.repository_owner }}/projects/${{ steps.scaffold.outputs.project }}
+
+            Shepherd: before or after merging, set `review_due` and `reviewers`, and set `stage: in-review` once the reviewers have accepted.
+            See [REVIEW_PROCESS.md](${{ github.server_url }}/${{ github.repository }}/blob/main/REVIEW_PROCESS.md#shepherds).

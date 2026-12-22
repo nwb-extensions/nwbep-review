@@ -1,0 +1,31 @@
+# Weekly: on each NWBEP in review, ping the reviewers who have not submitted a review
+# and whose deadline (review_due in NWBEPXXX/nwbep.yml) is within 7 days or past.
+name: Remind reviewers
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"  # Mondays 14:00 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print the reminders instead of posting them
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python tools/nwbep.py remind
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run }}

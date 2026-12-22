@@ -1,0 +1,80 @@
+name: Submit an NWBEP review
+description: Individual review of an NWB Enhancement Proposal, for invited reviewers
+title: "NWBEPXXX review"
+labels: review
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing an NWB Enhancement Proposal!
+
+        - Leave detailed comments inline on the proposal pull request, linked from the NWBEP's tracking issue.
+        - Use this form for your overall review. Check each criterion the NWBEP meets and write 1-2 paragraphs of comments.
+        - After you submit, a bot adds your review to the repository as `NWBEPXXX/reviews/NWBEPXXX-review-<your handle>.md`. Edit this issue to update it.
+
+        See the [review process](https://github.com/nwb-extensions/nwbep-review/blob/main/REVIEW_PROCESS.md#reviewers) for details.
+  - type: input
+    id: nwbep
+    attributes:
+      label: NWBEP number
+      description: The number of the NWBEP you are reviewing.
+      placeholder: "ex. 005"
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: input
+    id: affiliation
+    attributes:
+      label: Affiliation
+    validations:
+      required: true
+  - type: input
+    id: orcid
+    attributes:
+      label: ORCID
+      placeholder: "0000-0000-0000-0000"
+  - type: checkboxes
+    id: significance
+    attributes:
+      label: 1. Significance and impact
+      description: Check each criterion the NWBEP meets.
+      options:
+        - label: "**Significance:** *Does the NWBEP address an important problem or barrier to progress? Does the NWBEP provide functionality for others in the neurophysiology community besides the original proposers? Have different types of potential users from the community (e.g., different technical skill levels, language proficiency, use cases) used the proposed extension or been involved in developing the NWBEP?*"
+        - label: "**Impact:** *Does the NWBEP create a sustained, powerful influence on relevant research field(s) and users? Does the NWBEP add well-defined, unique capabilities to NWB?*"
+        - label: "**Alternatives:** *Have alternative solutions been reasonably considered?*"
+  - type: textarea
+    id: significance_comments
+    attributes:
+      label: Comments on significance and impact
+  - type: checkboxes
+    id: clarity
+    attributes:
+      label: 2. Clarity and usability
+      description: Check each criterion the NWBEP meets.
+      options:
+        - label: "**Precision:** *Is the NWBEP clear and unambiguous such that others can easily understand the proposal?*"
+        - label: "**Human and machine readability and usability:** *Does the NWBEP define data/metadata and features in ways that are easily interpretable and usable by others?*"
+        - label: "**Reusability and compliance with [FAIR principles](https://www.go-fair.org/fair-principles/):** *Does the NWBEP capture data/metadata required for discovery, interpretation, and reuse of the data?*"
+  - type: textarea
+    id: clarity_comments
+    attributes:
+      label: Comments on clarity and usability
+  - type: checkboxes
+    id: implementation
+    attributes:
+      label: 3. Implementation
+      description: Check each criterion the NWBEP meets.
+      options:
+        - label: "**Implementability:** *Is the NWBEP implementable on all reasonable target platforms (hardware, program language, etc.) with reasonable effort, considering changes needed to the NWB schema, storage, software, community tools, and other relevant areas?*"
+        - label: "**Compatibility:** *Is the NWBEP compliant and compatible with the NWB standard, principles, and best practices ([1](https://github.com/hdmf-dev/hdmf-schema-language/pull/32/files), [2](https://nwbinspector.readthedocs.io/en/dev/best_practices/best_practices_index.html))?*"
+        - label: "**Maintainability:** *Is the NWBEP designed to be easy to maintain (e.g., dependencies) and build on (e.g., can new neurodata types be easily extended) in the future?*"
+        - label: "**Efficiency:** *Does the NWBEP define data/features in ways that allow for efficient storage, access, search and use of data and software?*"
+  - type: textarea
+    id: implementation_comments
+    attributes:
+      label: Comments on implementation
