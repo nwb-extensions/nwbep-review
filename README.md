@@ -4,17 +4,16 @@ This repository is used to propose and manage the review of NWBEPs. NWBEPs provi
 
 ## Create a NWBEP
 
-Create a copy of this [NWBEP Template](https://docs.google.com/document/d/1KqgocsyrZOP6X0LbfVANOy43bJUJItf8_waabiMFJpg/edit?tab=t.0) and follow the instructions.
+Copy the [NWBEP template](templates/proposal.md) to `NWBEPXXX/proposal.md`, using the next free number from the table below, and follow the instructions in it.
+If you drafted your proposal in Google Docs, convert it to markdown, figures included, with `python3 tools/nwbep.py gdoc-to-md <google-doc-url> NWBEPXXX`.
 
 ## Submit a NWBEP
 
-Fill out [**this GitHub Issues form**](https://github.com/nwb-extensions/nwbep-review/issues/new?assignees=&labels=New+Proposal&projects=&template=submit_a_nep.yaml) to submit a NWBEP to the NWB Technical Advisory Board for review.
-
-## Review Form Template
-
-A [Copier](https://copier.readthedocs.io/) template for generating pre-filled review forms is available in [`templates/`](templates/). See [`templates/README.md`](templates/README.md) for usage instructions.
+Open a pull request with your proposal, then fill out [**this GitHub Issues form**](https://github.com/nwb-extensions/nwbep-review/issues/new?template=submit_a_nwbep.yaml) to submit the NWBEP to the NWB Technical Advisory Board for review.
 
 ## The Review Process
+
+Read [REVIEW_PROCESS.md](REVIEW_PROCESS.md) for how proposals are reviewed on GitHub, for authors, reviewers and TAB shepherds.
 
 Read the [NWB Proposal Review Process Policy](https://docs.google.com/document/d/1GbqDdsDsfJMkVGyzQUZwQKX6EOiA2IBEkgd2LtMK_Ik/edit#heading=h.a91wmumjusp8) to learn about how enhancements to the NWB core standard are proposed, evaluated, reviewed, and accepted.
 

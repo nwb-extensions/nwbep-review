@@ -1,0 +1,52 @@
+# Turn a review submitted with the "Submit an NWBEP review" issue form into
+# NWBEPXXX/reviews/NWBEPXXX-review-<handle>.md, via a PR that closes the issue.
+name: Review issue to file
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  review-to-file:
+    if: contains(github.event.issue.labels.*.name, 'review')
+    runs-on: ubuntu-latest
+    concurrency: review-issue-${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - id: md
+        run: python tools/nwbep.py review-to-md
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - id: pr
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: review/NWBEP${{ steps.md.outputs.nwbep }}-${{ github.event.issue.user.login }}
+          add-paths: ${{ steps.md.outputs.path }}
+          commit-message: "NWBEP${{ steps.md.outputs.nwbep }}: review by @${{ github.event.issue.user.login }}"
+          title: "NWBEP${{ steps.md.outputs.nwbep }}: review by @${{ github.event.issue.user.login }}"
+          labels: NWBEP${{ steps.md.outputs.nwbep }}
+          body: |
+            Review of NWBEP${{ steps.md.outputs.nwbep }}: ${{ steps.md.outputs.title }}, submitted in #${{ github.event.issue.number }}.
+            Edits to the issue update this PR.
+
+            Closes #${{ github.event.issue.number }}
+      - name: Add the review issue and PR to the NWBEP Project
+        if: steps.md.outputs.project != '' && steps.pr.outputs.pull-request-operation == 'created'
+        run: |
+          gh project item-add "$PROJECT" --owner "$OWNER" --url "$ISSUE_URL"
+          gh project item-add "$PROJECT" --owner "$OWNER" --url "$PR_URL"
+        env:
+          GH_TOKEN: ${{ secrets.NWBEP_PROJECT_TOKEN }}
+          PROJECT: ${{ steps.md.outputs.project }}
+          OWNER: ${{ github.repository_owner }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+          PR_URL: ${{ steps.pr.outputs.pull-request-url }}

@@ -1,0 +1,22 @@
+name: Test tools
+
+on:
+  pull_request:
+    paths: ["tools/**", ".github/workflows/**"]
+  push:
+    branches: [main]
+    paths: ["tools/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python tools/test_nwbep.py

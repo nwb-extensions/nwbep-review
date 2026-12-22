@@ -1,5 +1,6 @@
 name: Submit a NWBEP to the Technical Advisory Board
 description: NWB Enhancement Proposals will be publicly reviewed by the NWB TAB
+title: "NWBEPXXX: "
 labels: New Proposal
 body:
   - type: markdown
@@ -10,16 +11,16 @@ body:
     id: name
     attributes:
       label: NWBEP Title
-      description: What is the NWBEP number and title? Please also use this as the Title in the textbox above.
+      description: "What is the NWBEP number and title? Please also use this as the Title in the textbox above, in the form `NWBEP005: Title`."
       placeholder: "ex. NWBEP001: Events and TTL Data"
     validations:
       required: true
   - type: input
-    id: nwbep_link
+    id: proposal_pr
     attributes:
-      label: Link to NWBEP
-      description: Provide a link to the publicly accessible Google Doc or other doc with the NWBEP.
-      placeholder: "ex. https://docs.google.com/..."
+      label: Proposal PR
+      description: Link to your pull request adding `NWBEPXXX/proposal.md`, written from the [proposal template](https://github.com/nwb-extensions/nwbep-review/blob/main/templates/proposal.md).
+      placeholder: "ex. https://github.com/nwb-extensions/nwbep-review/pull/12"
     validations:
       required: true
   - type: textarea
@@ -35,6 +36,14 @@ body:
       label: Point of Contact Name
       description: Who should we get in touch with if we need more info?
       placeholder: ex. Jane Doe
+    validations:
+      required: true
+  - type: input
+    id: contact_github
+    attributes:
+      label: Point of Contact GitHub handle
+      description: The Point of Contact answers reviews on the proposal PR.
+      placeholder: ex. @janedoe
     validations:
       required: true
   - type: input
